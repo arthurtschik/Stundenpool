@@ -56,6 +56,7 @@
   footer { width: 100%; max-width: 460px; margin-top: 44px; color: var(--faint); font-size: 11.5px; line-height: 1.55; text-align: center; }
 
   .news { margin-top: 20px; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .news + .news { margin-top: 12px; }
   .news summary { cursor: pointer; padding: 11px 16px; font-size: 14px; font-weight: 700; color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center; }
   .news summary::-webkit-details-marker { display: none; }
   .news summary::after { content: "\25BE"; color: var(--dim); transition: transform .15s ease; }
@@ -135,6 +136,35 @@
   <details id="news" class="news" hidden>
     <summary id="newsTitle">Was ist neu?</summary>
     <div id="newsBody" class="nb"></div>
+  </details>
+  <details id="features" class="news">
+    <summary>Was kann die App?</summary>
+    <div class="nb">
+      <h3>Stundenpool rechnen</h3>
+      <ul>
+        <li>Dein <strong>Stundenpool fürs Schuljahr</strong> in Niedersachsen: Du trägst dein Wochen-Soll ein, die App rechnet daraus den Start-Pool und zählt ihn herunter.</li>
+        <li><strong>Ferien und Feiertage</strong> in Niedersachsen rechnet die App selbst mit. Eigene freie Tage kannst du ergänzen.</li>
+        <li>Optional ein <strong>Guthaben</strong> zum Schuljahresbeginn.</li>
+      </ul>
+      <h3>Eintragen</h3>
+      <ul>
+        <li><strong>Vertretungsstunden</strong> pro Tag mit einem Tipp abhaken (Stunde 1 bis 6), auf Wunsch mit den Klassen.</li>
+        <li><strong>Krank</strong> melden. Auf Wunsch zählt eine komplett kranke Woche als geleistet.</li>
+        <li>Jeden anderen Tag auswählen und <strong>nachtragen</strong>.</li>
+      </ul>
+      <h3>Überblick</h3>
+      <ul>
+        <li><strong>Kalender</strong> und Liste mit allen geleisteten Stunden.</li>
+        <li><strong>Export</strong> als einfache Tabelle (Text oder CSV).</li>
+        <li><strong>Sicherung</strong> aller Daten als Datei, zum Beispiel in Google Drive, und Wiederherstellung.</li>
+      </ul>
+      <h3>Sonstiges</h3>
+      <ul>
+        <li><strong>Updates</strong> suchst und installierst du direkt in der App.</li>
+        <li>Alle Daten bleiben <strong>nur auf deinem Handy</strong>, ohne Konto, Werbung oder Tracking.</li>
+        <li>Zurückgeste führt zum vorherigen Reiter, schlichtes dunkles Design.</li>
+      </ul>
+    </div>
   </details>
   <p class="hint">Nach dem Download die Datei öffnen und die Installation bestätigen (eventuell musst du „Installation aus unbekannten Quellen“ erlauben). Updates findest du in der App unter Einstellungen oder installierst du einfach über die bisherige Version – deine Daten bleiben erhalten.</p>
   <a class="store" href="https://arthurtschik.github.io/TschikStore/">Alle Apps</a>
