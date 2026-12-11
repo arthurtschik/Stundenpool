@@ -120,8 +120,20 @@
     95.5% { clip-path: inset(14% 0 64% 0); transform: translateX(-5px); }
     96.4% { clip-path: inset(68% 0 6% 0); transform: translateX(4px); }
   }
+  /* ===== Hinweis nach dem Download (Pop-up) ===== */
+  .modal { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .7); }
+  .modal[hidden] { display: none; }
+  .dialog { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px 20px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); animation: pop .18s ease; }
+  .dialog h2 { margin: 0 0 10px; font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
+  .dialog p { margin: 0 0 20px; color: var(--dim); font-size: 14.5px; line-height: 1.55; }
+  .dialog p strong { color: var(--text); }
+  .dialog .btn { padding: 14px 18px; font-size: 16px; }
+  .dialog button.btn { font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; border: 0; }
+  .dialog .btn.second { margin-top: 10px; background: transparent; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+  .dialog .btn.second:hover { border-color: var(--accent-dim); filter: none; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .logo-wrap .logo, .logo-wrap .g1, .logo-wrap .g2, h1.glitch::before, h1.glitch::after { animation: none; }
+    .logo-wrap .logo, .logo-wrap .g1, .logo-wrap .g2, h1.glitch::before, h1.glitch::after, .dialog { animation: none; }
   }
 </style>
 </head>
@@ -208,6 +220,15 @@
   </div>
 </footer>
 
+<div id="hint" class="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hintTitle" aria-describedby="hintText">
+    <h2 id="hintTitle">Kurz vor der Installation</h2>
+    <p id="hintText">Die App kommt nicht aus dem Play Store. Damit Android sie installiert, musst du einmalig <strong>Apps aus unbekannten Quellen</strong> erlauben. Android fragt dich beim Öffnen der Datei danach.</p>
+    <a class="btn" href="anleitung.html">Zeig mir wie</a>
+    <button id="hintOk" class="btn second" type="button">Verstanden</button>
+  </div>
+</div>
+
 <script>
   // Holt beim Öffnen das aktuellste Release von GitHub und setzt den Knopf auf den direkten APK-Link.
   (function () {
@@ -272,6 +293,20 @@
       .catch(function () {
         meta.textContent = "Die aktuelle Version findest du über den Knopf.";
       });
+  })();
+
+  // Hinweis nach dem Druck auf den Download-Knopf. Der Download läuft normal weiter, es wird nichts gespeichert.
+  (function () {
+    var dl = document.getElementById("dl");
+    var hint = document.getElementById("hint");
+    var ok = document.getElementById("hintOk");
+    var last = null;
+    function open() { last = document.activeElement; hint.hidden = false; ok.focus(); }
+    function close() { hint.hidden = true; if (last && last.focus) last.focus(); }
+    dl.addEventListener("click", function () { setTimeout(open, 400); });
+    ok.addEventListener("click", close);
+    hint.addEventListener("click", function (e) { if (e.target === hint) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !hint.hidden) close(); });
   })();
 </script>
 </body>

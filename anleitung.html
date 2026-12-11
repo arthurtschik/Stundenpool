@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b1d20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Stundenpool installieren – Anleitung</title>
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root { --bg:#1b1d20; --surface:#2b2f34; --line:#3f454d; --text:#f1f3f5; --dim:#bcc3cb; --faint:#8b939b; --accent:#ffb62e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(120% 40% at 50% 0%, rgba(138,100,16,.45), transparent 60%), var(--bg); color:var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px 20px 40px; }
+  main { max-width: 560px; margin: 0 auto; }
+  a { color: var(--accent); }
+  .back { display:inline-block; margin-bottom: 14px; color: var(--dim); text-decoration:none; font-size:14px; }
+  h1 { font-size: 28px; font-weight: 900; letter-spacing: -.5px; margin: 8px 0 8px; }
+  .lead { color: var(--dim); font-size: 15px; margin: 0 0 20px; }
+  ol { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  ol li { counter-increment: s; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 56px; margin: 0 0 10px; color: var(--dim); font-size: 15px; }
+  ol li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  strong { color: var(--text); }
+  .tip { margin-top: 22px; color: var(--dim); font-size: 14px; }
+  .tip h2 { font-size: 15px; margin: 0 0 4px; color: var(--text); }
+  .tip p { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">&larr; Zurück zum Download</a>
+<h1>So erlaubst du die Installation</h1>
+<p class="lead">Android blockiert Apps, die nicht aus dem Play Store kommen, bis du es einmal erlaubst. Das dauert etwa eine halbe Minute.</p>
+<ol>
+  <li>Lade die Datei mit <strong>„Hier downloaden“</strong> herunter und tippe in der Meldung oder in der Dateien-App unter „Downloads“ auf <strong>Stundenpool.apk</strong>.</li>
+  <li>Meldet Android, dass die Installation aus dieser Quelle nicht erlaubt ist, tippe auf <strong>Einstellungen</strong>.</li>
+  <li>Schalte <strong>„Aus dieser Quelle zulassen“</strong> ein (je nach Handy heißt es auch „Dieser Quelle vertrauen“). Gemeint ist die App, mit der du die Datei geöffnet hast, zum Beispiel dein Browser oder die Dateien-App.</li>
+  <li>Gehe zurück und tippe auf <strong>Installieren</strong>. Warnt Google Play Protect, tippe auf „Mehr Details“ und dann auf <strong>„Trotzdem installieren“</strong>.</li>
+  <li>Tippe auf <strong>Öffnen</strong>. Fertig.</li>
+</ol>
+<div class="tip">
+  <h2>Die Meldung erscheint nicht?</h2>
+  <p>Öffne die Einstellungen deines Handys und suche nach „Unbekannte Apps installieren“. Die Namen unterscheiden sich je nach Hersteller, oft findest du es unter „Apps“ oder „Sicherheit“. Wähle dort deinen Browser oder die Dateien-App und erlaube die Installation.</p>
+  <h2>Updates</h2>
+  <p>Neue Versionen suchst du in der App unter Einstellungen. Dabei fragt Android einmal, ob die App Stundenpool selbst Apps installieren darf. Auch das erlaubst du einmalig.</p>
+  <h2>Danach</h2>
+  <p>Nach der Installation kannst du die Erlaubnis für den Browser wieder ausschalten.</p>
+</div>
+</main>
+</body>
+</html>
